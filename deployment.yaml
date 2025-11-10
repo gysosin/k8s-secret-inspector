@@ -1,0 +1,29 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: secret-poc
+  namespace: default
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: secret-poc
+  template:
+    metadata:
+      labels:
+        app: secret-poc
+    spec:
+      serviceAccountName: secret-reader
+      containers:
+        - name: secret-poc
+          image: xyfo/kube-secret-poc:latest
+          imagePullPolicy: Always
+          env:
+            - name: KUBERNETES_MODE
+              value: incluster
+            - name: API_SECURITY_USERNAME
+              value: demo
+            - name: API_SECURITY_PASSWORD
+              value: demo123
+          ports:
+            - containerPort: 8080

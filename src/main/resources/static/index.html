@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Kubernetes Secret Explorer</title>
+    <link rel="stylesheet" href="/ui/styles.css">
+</head>
+<body>
+<main class="page">
+    <header>
+        <h1>Kubernetes Secret Explorer</h1>
+        <p>Authenticate once, then issue read calls against the <code>/api/secrets</code> endpoint without touching a terminal.</p>
+    </header>
+
+    <section class="card">
+        <h2>1. Authentication</h2>
+        <form id="auth-form">
+            <label>
+                Username
+                <input type="text" id="username" placeholder="demo" required>
+            </label>
+            <label>
+                Password
+                <input type="password" id="password" placeholder="demo123" required>
+            </label>
+            <button type="submit">Save Credentials</button>
+        </form>
+        <p id="auth-status" class="status"></p>
+    </section>
+
+    <section class="card">
+        <h2>2. Query Secrets</h2>
+        <form id="query-form">
+            <label>
+                Namespace
+                <input type="text" id="namespace" placeholder="default">
+            </label>
+            <label>
+                Name (optional)
+                <input type="text" id="name" placeholder="demo">
+            </label>
+            <label class="checkbox">
+                <input type="checkbox" id="all-namespaces">
+                List secrets across the cluster
+            </label>
+            <button type="submit">Run Request</button>
+        </form>
+        <div class="endpoint-hint">
+            <span>Resolved endpoint:</span>
+            <code id="resolved-endpoint">/api/secrets?namespace=default</code>
+        </div>
+    </section>
+
+    <section class="card">
+        <h2>Result</h2>
+        <pre id="result">Submit a query to see decoded secret data.</pre>
+    </section>
+
+    <section class="card">
+        <h2>Need schema details?</h2>
+        <p>The API is fully documented via Swagger UI.</p>
+        <a class="button-link" href="/swagger" target="_blank" rel="noopener">Open Swagger UI</a>
+    </section>
+</main>
+
+<script src="/ui/app.js" defer></script>
+</body>
+</html>
